@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IRL Assessment Platform - Innovation Readiness Level | Startup Georgia</title>
+    <meta name="description" content="Comprehensive IRL assessment platform for startups, universities, and organizations">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        /* CSS Variables */
+        :root {
+            --primary-green: #1DB954;
+            --dark-green: #15883e;
+            --light-green: #1ed760;
+            --bg-dark: #121212;
+            --bg-light: #181818;
+            --bg-card: #282828;
+            --text-primary: #ffffff;
+            --text-secondary: #b3b3b3;
+            --border-color: #404040;
+            --success: #1DB954;
+            --warning: #FFA500;
+            --danger: #FF4444;
+            --info: #4A90E2;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #121212 0%, #1a1a1a 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background: rgba(18, 18, 18, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem 0;
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 1.25rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-green);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.5rem 1rem;
+            background: var(--bg-card);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            background: var(--primary-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .user-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .user-role {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Auth Container */
+        .auth-container {
+            max-width: 450px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Card Component */
+        .card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-green);
+        }
+
+        /* Table Styles */
+        .table-container {
+            overflow-x: auto;
+            background: var(--bg-card);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: var(--bg-light);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background: rgba(29, 185, 84, 0.05);
+        }
+
+        /* Status Badge */
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-completed {
+            background: rgba(29, 185, 84, 0.2);
+            color: var(--success);
+        }
+
+        .status-pending {
+            background: rgba(255, 165, 0, 0.2);
+            color: var(--warning);
+        }
+
+        .status-review {
+            background: rgba(74, 144, 226, 0.2);
+            color: var(--info);
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: var(--bg-light);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-green);
+            background: rgba(29, 185, 84, 0.05);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-green);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--dark-green);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(29, 185, 84, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary-green);
+            color: var(--primary-green);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #cc0000;
+        }
+
+        .btn-block {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .tab {
+            padding: 1rem 1.5rem;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .tab:hover {
+            color: var(--text-primary);
+        }
+
+        .tab.active {
+            color: var(--primary-green);
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--primary-green);
+        }
+
+        /* Action Plan */
+        .action-plan-card {
+            background: linear-gradient(135deg, rgba(29, 185, 84, 0.1), rgba(29, 185, 84, 0.05));
+            border: 2px solid var(--primary-green);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .action-plan-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .action-plan-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--primary-green);
+        }
+
+        .action-plan-date {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .action-plan-content {
+            color: var(--text-primary);
+            line-height: 1.8;
+        }
+
+        /* Progress Steps */
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .progress-steps::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--border-color);
+            z-index: 0;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .step.active .step-circle {
+            background: var(--primary-green);
+            border-color: var(--primary-green);
+            color: white;
+        }
+
+        .step.completed .step-circle {
+            background: var(--success);
+            border-color: var(--success);
+            color: white;
+        }
+
+        .step-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--bg-light);
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .modal-close:hover {
+            background: var(--border-color);
+            color: var(--text-primary);
+        }
+
+        /* Assessment Questions */
+        .question-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .question-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: var(--primary-green);
+            color: white;
+            border-radius: 50%;
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+
+        .question-text {
+            font-size: 1.125rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .answer-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .answer-option {
+            background: var(--bg-light);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .answer-option:hover {
+            border-color: var(--primary-green);
+            background: rgba(29, 185, 84, 0.05);
+        }
+
+        .answer-option.selected {
+            border-color: var(--primary-green);
+            background: rgba(29, 185, 84, 0.1);
+        }
+
+        .answer-option input[type="radio"] {
+            display: none;
+        }
+
+        /* Categories Grid */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .category-card {
+            background: var(--bg-light);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.25rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .category-card:hover {
+            border-color: var(--primary-green);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(29, 185, 84, 0.2);
+        }
+
+        .category-card.selected {
+            border-color: var(--primary-green);
+            background: rgba(29, 185, 84, 0.1);
+        }
+
+        .category-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-name {
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: var(--text-primary);
+        }
+
+        /* Results Display */
+        .results-header {
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .irl-level-display {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .irl-level-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .irl-level-description {
+            opacity: 0.9;
+        }
+
+        /* Dimension Scores */
+        .dimension-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .dimension-card {
+            background: var(--bg-light);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .dimension-score {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-green);
+        }
+
+        .dimension-name {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            margin-top: 0.25rem;
+        }
+
+        /* Alert Messages */
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .alert-success {
+            background: rgba(29, 185, 84, 0.1);
+            border: 1px solid var(--success);
+            color: var(--success);
+        }
+
+        .alert-error {
+            background: rgba(255, 68, 68, 0.1);
+            border: 1px solid var(--danger);
+            color: var(--danger);
+        }
+
+        .alert-info {
+            background: rgba(74, 144, 226, 0.1);
+            border: 1px solid var(--info);
+            color: var(--info);
+        }
+
+        /* Loading State */
+        .loading {
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            border: 3px solid var(--border-color);
+            border-top-color: var(--primary-green);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-secondary);
+        }
+
+        .empty-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .dimension-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            .tab {
+                width: 100%;
+            }
+
+            .modal-content {
+                padding: 1.5rem;
+            }
+
+            table {
+                font-size: 0.875rem;
+            }
+
+            th, td {
+                padding: 0.75rem 0.5rem;
+            }
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-muted {
+            color: var(--text-secondary);
+        }
+
+        .mb-1 { margin-bottom: 0.5rem; }
+        .mb-2 { margin-bottom: 1rem; }
+        .mb-3 { margin-bottom: 1.5rem; }
+        .mb-4 { margin-bottom: 2rem; }
+        .mt-2 { margin-top: 1rem; }
+        .mt-3 { margin-top: 1.5rem; }
+        .mt-4 { margin-top: 2rem; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="mainHeader" class="hidden">
+        <nav>
+            <a href="#" class="logo" onclick="goToDashboard()">
+                <div class="logo-icon">SG</div>
+                <span>IRL Platform</span>
+            </a>
+            <div class="nav-right">
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">U</div>
+                    <div class="user-details">
+                        <span class="user-name" id="userName">User Name</span>
+                        <span class="user-role" id="userRole">Role</span>
+                    </div>
+                </div>
+                <button class="btn btn-secondary btn-sm" onclick="logout()">Logout</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Auth Section -->
+    <div id="authSection" class="auth-container">
+        <!-- Login Form -->
+        <div id="loginForm" class="card">
+            <h2 class="mb-3">Sign In to IRL Platform</h2>
+            
+            <div class="form-group">
+                <label for="loginEmail">Email Address</label>
+                <input type="email" id="loginEmail" placeholder="you@example.com">
+            </div>
+            
+            <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter your password">
+            </div>
+            
+            <button class="btn btn-primary btn-block mb-3" onclick="login()">Sign In</button>
+            
+            <p class="text-center text-muted">
+                Don't have an account? 
+                <a href="#" onclick="showSignup()" style="color: var(--primary-green)">Sign Up</a>
+            </p>
+        </div>
+
+        <!-- Signup Form -->
+        <div id="signupForm" class="card hidden">
+            <h2 class="mb-3">Create Your Account</h2>
+            
+            <div class="form-group">
+                <label for="signupType">Account Type</label>
+                <select id="signupType" onchange="handleAccountTypeChange()">
+                    <option value="startup">Startup</option>
+                    <option value="organization">University/Organization</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="signupName">Full Name</label>
+                <input type="text" id="signupName" placeholder="John Doe">
+            </div>
+            
+            <div class="form-group">
+                <label for="signupEmail">Email Address</label>
+                <input type="email" id="signupEmail" placeholder="you@example.com">
+            </div>
+            
+            <div class="form-group" id="organizationFields" style="display: none;">
+                <label for="signupOrg">Organization Name</label>
+                <input type="text" id="signupOrg" placeholder="University/Organization Name">
+            </div>
+            
+            <div class="form-group" id="startupFields">
+                <label for="signupStartup">Startup Name</label>
+                <input type="text" id="signupStartup" placeholder="Your Startup Name">
+            </div>
+            
+            <div class="form-group">
+                <label for="signupPassword">Password</label>
+                <input type="password" id="signupPassword" placeholder="Create a password">
+            </div>
+            
+            <div class="form-group">
+                <label for="signupConfirmPassword">Confirm Password</label>
+                <input type="password" id="signupConfirmPassword" placeholder="Confirm your password">
+            </div>
+            
+            <button class="btn btn-primary btn-block mb-3" onclick="signup()">Create Account</button>
+            
+            <p class="text-center text-muted">
+                Already have an account? 
+                <a href="#" onclick="showLogin()" style="color: var(--primary-green)">Sign In</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Main Dashboard Section -->
+    <div id="dashboardSection" class="container hidden">
+        <!-- Startup Dashboard -->
+        <div id="startupDashboard" class="hidden">
+            <h1 class="mb-4">Welcome, <span id="startupNameDisplay">Startup</span>!</h1>
+            
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Your IRL Level</div>
+                    <div class="stat-value" id="startupIRLLevel">-</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Assessment Status</div>
+                    <div class="stat-value" id="assessmentStatus">Not Started</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Action Plans</div>
+                    <div class="stat-value" id="actionPlanCount">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Last Updated</div>
+                    <div class="stat-value" id="lastUpdated">-</div>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('assessment')">Assessment</button>
+                <button class="tab" onclick="switchTab('results')">Results</button>
+                <button class="tab" onclick="switchTab('action-plans')">Action Plans</button>
+            </div>
+
+            <!-- Assessment Tab -->
+            <div id="assessmentTab" class="tab-content">
+                <div class="card">
+                    <h3 class="mb-3">Start Your IRL Assessment</h3>
+                    <p class="text-muted mb-3">Complete the assessment to determine your Innovation Readiness Level and receive personalized recommendations.</p>
+                    <button class="btn btn-primary" onclick="startAssessment()">Begin Assessment →</button>
+                </div>
+            </div>
+
+            <!-- Results Tab -->
+            <div id="resultsTab" class="tab-content hidden">
+                <div id="noResultsMessage" class="card">
+                    <div class="empty-state">
+                        <div class="empty-icon">📊</div>
+                        <h3>No Assessment Results Yet</h3>
+                        <p>Complete your first assessment to see your results here.</p>
+                        <button class="btn btn-primary mt-3" onclick="startAssessment()">Start Assessment</button>
+                    </div>
+                </div>
+                
+                <div id="resultsDisplay" class="hidden">
+                    <!-- Results will be populated here -->
+                </div>
+            </div>
+
+            <!-- Action Plans Tab -->
+            <div id="actionPlansTab" class="tab-content hidden">
+                <div id="noActionPlans" class="card">
+                    <div class="empty-state">
+                        <div class="empty-icon">📋</div>
+                        <h3>No Action Plans Yet</h3>
+                        <p>Your curator will create action plans based on your assessment results.</p>
+                    </div>
+                </div>
+                
+                <div id="actionPlansDisplay" class="hidden">
+                    <!-- Action plans will be populated here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Organization Dashboard -->
+        <div id="organizationDashboard" class="hidden">
+            <h1 class="mb-4">Organization Dashboard</h1>
+            
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total Startups</div>
+                    <div class="stat-value" id="totalStartups">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Assessments Completed</div>
+                    <div class="stat-value" id="completedAssessments">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Action Plans Created</div>
+                    <div class="stat-value" id="createdActionPlans">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Average IRL Level</div>
+                    <div class="stat-value" id="avgIRLLevel">-</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="mb-3">Managed Startups</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Startup Name</th>
+                                <th>Contact</th>
+                                <th>IRL Level</th>
+                                <th>Status</th>
+                                <th>Action Plan</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="startupsTableBody">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="adminDashboard" class="hidden">
+            <h1 class="mb-4">Admin Dashboard</h1>
+            
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total Users</div>
+                    <div class="stat-value" id="totalUsers">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total Organizations</div>
+                    <div class="stat-value" id="totalOrganizations">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total Startups</div>
+                    <div class="stat-value" id="adminTotalStartups">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total Assessments</div>
+                    <div class="stat-value" id="totalAssessments">0</div>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <button class="tab active" onclick="switchAdminTab('users')">All Users</button>
+                <button class="tab" onclick="switchAdminTab('organizations')">Organizations</button>
+                <button class="tab" onclick="switchAdminTab('startups')">Startups</button>
+                <button class="tab" onclick="switchAdminTab('assessments')">Assessments</button>
+            </div>
+
+            <div id="adminTabContent">
+                <!-- Admin content populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Assessment Modal -->
+    <div id="assessmentModal" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h2 class="modal-title">IRL Assessment</h2>
+                <button class="modal-close" onclick="closeAssessment()">×</button>
+            </div>
+            
+            <div class="progress-steps mb-4">
+                <div class="step active" id="step1">
+                    <div class="step-circle">1</div>
+                    <span class="step-label">Category</span>
+                </div>
+                <div class="step" id="step2">
+                    <div class="step-circle">2</div>
+                    <span class="step-label">Details</span>
+                </div>
+                <div class="step" id="step3">
+                    <div class="step-circle">3</div>
+                    <span class="step-label">Questions</span>
+                </div>
+                <div class="step" id="step4">
+                    <div class="step-circle">4</div>
+                    <span class="step-label">Results</span>
+                </div>
+            </div>
+            
+            <div id="assessmentContent">
+                <!-- Assessment content populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- View Startup Modal -->
+    <div id="viewStartupModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Startup Details</h2>
+                <button class="modal-close" onclick="closeViewStartup()">×</button>
+            </div>
+            
+            <div id="startupDetailsContent">
+                <!-- Startup details populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Plan Modal -->
+    <div id="actionPlanModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Create Action Plan</h2>
+                <button class="modal-close" onclick="closeActionPlan()">×</button>
+            </div>
+            
+            <div class="form-group">
+                <label for="actionPlanTitle">Action Plan Title</label>
+                <input type="text" id="actionPlanTitle" placeholder="Q1 2025 Growth Strategy">
+            </div>
+            
+            <div class="form-group">
+                <label for="actionPlanContent">Action Plan Details</label>
+                <textarea id="actionPlanContent" placeholder="Enter detailed action items, milestones, and recommendations..."></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="actionPlanPriority">Priority Level</label>
+                <select id="actionPlanPriority">
+                    <option value="high">High Priority</option>
+                    <option value="medium">Medium Priority</option>
+                    <option value="low">Low Priority</option>
+                </select>
+            </div>
+            
+            <button class="btn btn-primary btn-block" onclick="saveActionPlan()">Save Action Plan</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
